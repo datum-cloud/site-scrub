@@ -68,9 +68,15 @@ inputs:
 runs:
   using: 'composite'
   steps:
+    # The caller's runner may not have pnpm, so fetch the version that
+    # package.json's packageManager pins. Dependency scripts stay off.
     - name: Install action dependencies
       shell: bash
-      run: npm ci --prefix "$GITHUB_ACTION_PATH" --no-audit --no-fund
+      working-directory: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        pnpm_spec="$(node -p 'require("./package.json").packageManager.split("+")[0]')"
+        npx --yes "$pnpm_spec" install --frozen-lockfile --ignore-scripts
 
     - name: Collect changed page files (PR only)
       if: github.event_name == 'pull_request'
