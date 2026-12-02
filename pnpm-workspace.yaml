@@ -1,0 +1,11 @@
+# Wait a day before installing a newly published version. Most compromised
+# releases are pulled within hours.
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - '@datum-cloud/*'
+
+# Refuse a version published with weaker provenance than the ones before it.
+trustPolicy: no-downgrade
+
+# Only these packages may run install scripts.
+allowBuilds: {}
