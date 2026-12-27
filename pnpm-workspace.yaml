@@ -9,3 +9,7 @@ trustPolicy: no-downgrade
 
 # Only these packages may run install scripts.
 allowBuilds: {}
+
+# cheerio 1.2.0 still asks for parse5 7, which has no patched release.
+overrides:
+  parse5: 8.1.1
